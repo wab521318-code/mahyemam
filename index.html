@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#65409a"><title>محفظتي | الإدارة المالية الشخصية</title>
+<style>
+:root{--purple:#65409a;--deep:#43256d;--light:#f5f1fa;--line:#e8e0f0;--ink:#2d2438;--muted:#81758e;--green:#198754;--red:#c0445a;--gold:#b77a22}
+*{box-sizing:border-box}body{margin:0;background:#f7f5fa;color:var(--ink);font-family:Tahoma,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}
+.app{display:grid;grid-template-columns:255px 1fr;min-height:100vh}.sidebar{background:linear-gradient(180deg,#4c2c78,#34204f);color:white;padding:24px 16px;position:sticky;top:0;height:100vh}.brand{display:flex;gap:12px;align-items:center;padding:5px 8px 26px;border-bottom:1px solid #ffffff25}.brandmark{width:45px;height:45px;border-radius:14px;background:#ffffff20;display:grid;place-items:center;font-size:23px}.brand b{font-size:17px}.brand small{display:block;color:#d6c8e7;margin-top:5px}.navlabel{font-size:11px;color:#cbb9df;margin:24px 10px 9px}.nav{display:flex;align-items:center;gap:12px;padding:12px 13px;border-radius:11px;color:#eee6f7;margin:4px 0;border:0;background:transparent;width:100%;text-align:right}.nav:hover,.nav.active{background:#ffffff20;color:white}.nav span:first-child{width:22px;text-align:center;font-size:17px}.sidefoot{position:absolute;bottom:20px;right:20px;left:20px;color:#d6c8e7;font-size:11px;line-height:1.8}
+main{min-width:0}.topbar{height:76px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px}.topbar h2{font-size:18px;margin:0}.topright{display:flex;align-items:center;gap:12px}.pill{background:var(--light);color:var(--purple);border-radius:20px;padding:8px 13px;font-size:12px}.content{padding:28px;max-width:1500px;margin:auto}.pagehead{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:22px}.pagehead h1{font-size:24px;margin:0 0 7px}.muted{color:var(--muted);font-size:13px}.btn{border:0;border-radius:10px;padding:11px 16px;background:var(--purple);color:white;font-weight:600}.btn:hover{background:var(--deep)}.btn.secondary{background:white;color:var(--purple);border:1px solid var(--line)}.btn.danger{background:#fff0f2;color:var(--red)}.btn.small{padding:7px 10px;font-size:12px}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:20px}.stat{background:white;border:1px solid var(--line);border-radius:15px;padding:19px;box-shadow:0 3px 12px #38205008}.stathead{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px}.ico{width:38px;height:38px;border-radius:12px;background:var(--light);display:grid;place-items:center;color:var(--purple);font-size:19px}.amount{font-size:24px;font-weight:700;margin-top:13px;color:var(--deep)}.stat small{display:block;color:var(--muted);margin-top:5px}.grid2{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:20px;margin-bottom:16px}.panel h3{font-size:16px;margin:0 0 16px}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:650px}th,td{text-align:right;padding:13px 12px;border-bottom:1px solid #f0ebf4;font-size:13px;white-space:nowrap}th{color:var(--muted);font-weight:600;background:#fcfbfd}tr:last-child td{border-bottom:0}.tag{display:inline-block;border-radius:20px;padding:5px 9px;font-size:11px;background:#f2edf8;color:var(--purple)}.tag.in{background:#eaf7ef;color:var(--green)}.tag.out{background:#fff0f1;color:var(--red)}.tag.debt{background:#fff5e6;color:var(--gold)}.actions{display:flex;gap:6px}.empty{text-align:center;color:var(--muted);padding:30px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.toolbar input,.toolbar select{max-width:260px}.field{display:flex;flex-direction:column;gap:7px;margin-bottom:14px}.field label{font-size:13px;color:#5e526a}.field input,.field select,.field textarea,.toolbar input,.toolbar select{border:1px solid #e4dce9;border-radius:9px;padding:11px;background:white;color:var(--ink);outline:none;min-width:0}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--purple);box-shadow:0 0 0 3px #65409a16}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.full{grid-column:1/-1}.modalback{position:fixed;inset:0;background:#1d122b80;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}.modalback.show{display:flex}.modal{background:white;border-radius:17px;width:min(600px,100%);max-height:90vh;overflow:auto;padding:23px;box-shadow:0 20px 80px #1d122b40}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modalhead h3{margin:0}.x{border:0;background:#f3eff6;border-radius:9px;padding:7px 11px}.modalfoot{display:flex;gap:8px;justify-content:flex-start;margin-top:12px}.notice{padding:12px 15px;background:#f2edf8;border-radius:10px;color:#5e4779;font-size:12px;line-height:1.8;margin-bottom:16px}.barrow{display:flex;align-items:center;gap:10px;margin:13px 0;font-size:12px}.barlabel{width:95px;color:var(--muted)}.barbg{height:9px;background:#f0ebf5;border-radius:10px;flex:1;overflow:hidden}.barfill{height:100%;background:linear-gradient(90deg,#a88bc9,#65409a);border-radius:10px}.barval{width:90px;text-align:left}.hidden{display:none!important}
+@media(max-width:950px){.app{grid-template-columns:1fr}.sidebar{height:auto;position:relative;padding:12px}.brand{padding:4px 8px 12px}.navs{display:flex;overflow:auto;gap:5px}.navlabel,.sidefoot{display:none}.nav{width:auto;white-space:nowrap;padding:10px}.topbar{padding:0 18px}.content{padding:18px}.cards{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}
+@media(max-width:560px){.cards{grid-template-columns:1fr 1fr;gap:9px}.stat{padding:13px}.amount{font-size:18px}.pagehead{align-items:flex-start;flex-direction:column}.topbar{height:62px}.topbar h2{font-size:15px}.content{padding:13px}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.pill{display:none}}
+@media print{.sidebar,.topbar,.pagehead .btn,.toolbar,.actions,.no-print{display:none!important}.app{display:block}.content{padding:0}.panel,.stat{box-shadow:none;break-inside:avoid}body{background:white}.cards{grid-template-columns:repeat(4,1fr)}}
+</style></head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="brandmark">✦</div><div><b id="sideTitle">محفظتي</b><small>الإدارة المالية الشخصية</small></div></div>
+ <div class="navlabel">القائمة الرئيسية</div>
+ <div class="navs">
+ <button class="nav active" data-page="dashboard"><span>▦</span>لوحة التحكم</button>
+ <button class="nav" data-page="transactions"><span>⇄</span>الحركات المالية</button>
+ <button class="nav" data-page="debts"><span>◈</span>الديون</button>
+ <button class="nav" data-page="reports"><span>▤</span>التقارير</button>
+ <button class="nav" data-page="settings"><span>⚙</span>الإعدادات والنسخ</button>
+ </div>
+ <div class="sidefoot">متصل سحابياً عبر Firebase</div>
+</aside>
+<main>
+ <header class="topbar"><h2 id="topTitle">لوحة التحكم</h2><div class="topright"><span class="pill" id="syncStatus">☁️ جاري الاتصال...</span><span id="today" class="muted"></span></div></header>
+ <div class="content">
+  <section id="dashboard" class="page">
+   <div class="pagehead"><div><h1>مرحباً بكِ 👋</h1><div class="muted">ملخص المصاريف والإيرادات والديون الشخصية</div></div><button class="btn" onclick="openTx()">＋ تسجيل حركة مالية</button></div>
+   <div class="cards" id="stats"></div>
+   <div class="grid2">
+    <div class="panel"><h3>آخر الحركات المالية</h3><div class="tablewrap" id="recent"></div></div>
+    <div class="panel"><h3>ملخص المصاريف حسب التصنيف</h3><div id="expenseBreakdown"></div></div>
+   </div>
+  </section>
+  <section id="transactions" class="page hidden">
+   <div class="pagehead"><div><h1>الحركات المالية</h1><div class="muted">تسجيل ومتابعة الإيرادات والمصاريف وسداد الديون</div></div><button class="btn" onclick="openTx()">＋ إضافة حركة</button></div>
+   <div class="toolbar"><select id="typeFilter" onchange="renderTransactions()"><option value="all">كل أنواع الحركات</option><option value="income">إيراد / دخل</option><option value="expense">مصروف</option><option value="debtcollect">تحصيل دين (لي)</option><option value="debtpay">سداد دين (عليّ)</option></select><input id="searchTx" placeholder="بحث في الصنف أو الشخص..." oninput="renderTransactions()"><button class="btn secondary" onclick="window.print()">طباعة القائمة</button></div>
+   <div class="panel"><div class="tablewrap" id="txTable"></div></div>
+  </section>
+  <section id="debts" class="page hidden">
+   <div class="pagehead"><div><h1>إدارة الديون</h1><div class="muted">الديون لكِ والديون عليكِ مع متابعة السداد</div></div><button class="btn" onclick="openDebt()">＋ إضافة دين</button></div>
+   <div class="toolbar"><select id="debtDirection" onchange="renderDebts()"><option value="all">كل الديون</option><option value="owed_to">ديون لي (مستحقة لي)</option><option value="owed_by">ديون عليّ (مستحقة عليّ)</option></select><input id="searchDebt" placeholder="بحث باسم الشخص أو الجهة..." oninput="renderDebts()"></div>
+   <div class="panel"><div class="tablewrap" id="debtTable"></div></div>
+  </section>
+  <section id="reports" class="page hidden">
+   <div class="pagehead"><div><h1>التقارير المالية</h1><div class="muted">ملخص الإيرادات والمصاريف والديون</div></div><button class="btn secondary" onclick="window.print()">طباعة التقرير</button></div>
+   <div class="cards" id="reportStats"></div>
+   <div class="panel"><h3>تقرير الحركات</h3><div class="tablewrap" id="reportTable"></div></div>
+  </section>
+  <section id="settings" class="page hidden">
+   <div class="pagehead"><div><h1>الإعدادات والنسخ الاحتياطي</h1><div class="muted">إدارة بيانات السحابة وتنزيل نسخة احتياطية</div></div></div>
+   <div class="panel"><h3>بيانات المحفظة</h3><div class="notice">العملة المعتمدة: الدينار الليبي (د.ل). البيانات محفوظة ومزامنة تلقائياً في Firebase.</div><div class="field"><label>اسم المحفظة / العنوان</label><input value="محفظتي" id="walletName"></div><button class="btn" onclick="saveWallet()">حفظ الاسم</button></div>
+   <div class="panel"><h3>النسخ الاحتياطي</h3><p class="muted">نزّلي نسخة JSON للاحتفاظ بكل الحركات والديون على جهازك.</p><div class="toolbar"><button class="btn" onclick="backup()">تنزيل نسخة احتياطية</button></div></div>
+  </section>
+ </div>
+</main></div>
+<div class="modalback" id="modal"><div class="modal"><div class="modalhead"><h3 id="modalTitle">إضافة حركة</h3><button class="x" onclick="closeModal()">✕</button></div><div id="modalBody"></div><div class="modalfoot"><button class="btn" id="modalSave">حفظ</button><button class="btn secondary" onclick="closeModal()">إلغاء</button></div></div></div>
+
+<script type="module">
+import { initializeApp } from "https://gstatic.com";
+import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot } from "https://gstatic.com";
+
+// ضعي بيانات مشروعك من Firebase هنا
+const firebaseConfig = {
+  apiKey: "ضع_API_KEY_هنا",
+  authDomain: "ضع_AUTH_DOMAIN_هنا",
+  projectId: "ضع_PROJECT_ID_هنا",
+  storageBucket: "ضع_STORAGE_BUCKET_هنا",
+  messagingSenderId: "ضع_SENDER_ID_هنا",
+  appId: "ضع_APP_ID_هنا"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+let data = { transactions: [], debts: [], walletName: localStorage.getItem('walletName') || 'محفظتي' };
+let page = 'dashboard', editId = null;
+
+// الاستماع للتحديثات الفورية من Firebase
+onSnapshot(collection(db, "personal_transactions"), (snap) => {
+  data.transactions = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  document.getElementById('syncStatus').textContent = '☁️ متصل بالسحابة';
+  render();
+}, (err) => {
+  document.getElementById('syncStatus').textContent = '⚠️ خطأ في الاتصال';
+  console.error(err);
+});
+
+onSnapshot(collection(db, "personal_debts"), (snap) => {
+  data.debts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  render();
+});
+
+const money = n => (Number(n)||0).toLocaleString('ar-LY',{minimumFractionDigits:2,maximumFractionDigits:2})+' د.ل';
+const today = () => new Date().toISOString().slice(0,10);
+document.getElementById('today').textContent = new Date().toLocaleDateString('ar-LY',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+
+function totals(){
+ let t=data.transactions;
+ let income=t.filter(x=>x.type==='income'||x.type==='debtcollect').reduce((a,x)=>a+x.amount,0);
+ let expense=t.filter(x=>x.type==='expense'||x.type==='debtpay').reduce((a,x)=>a+x.amount,0);
+ let debts=data.debts;
+ let to=debts.filter(x=>x.direction==='owed_to').reduce((a,x)=>a+x.remaining,0);
+ let by=debts.filter(x=>x.direction==='owed_by').reduce((a,x)=>a+x.remaining,0);
+ return {income,expense,balance:income-expense,to,by};
+}
+function stat(label,val,icon,sub=''){return `<div class="stat"><div class="stathead"><span>${label}</span><span class="ico">${icon}</span></div><div class="amount">${money(val)}</div><small>${sub}</small></div>`}
+
+window.render = function(){
+ document.getElementById('sideTitle').textContent=data.walletName||'محفظتي';
+ document.querySelectorAll('.page').forEach(x=>x.classList.toggle('hidden',x.id!==page));
+ document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.page===page));
+ document.getElementById('topTitle').textContent=({dashboard:'لوحة التحكم',transactions:'الحركات المالية',debts:'إدارة الديون',reports:'التقارير المالية',settings:'الإعدادات والنسخ'})[page];
+ if(page==='dashboard')renderDashboard();
+ if(page==='transactions')renderTransactions();
+ if(page==='debts')renderDebts();
+ if(page==='reports')renderReports();
+ if(page==='settings')document.getElementById('walletName').value=data.walletName||'محفظتي';
+}
+document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>{page=b.dataset.page;render()});
+
+function table(rows,headers){if(!rows.length)return '<div class="empty">لا توجد بيانات مسجلة حتى الآن</div>';return `<table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>`}
+function isPositive(type){return type==='income'||type==='debtcollect'}
+function typeName(t){return t==='income'?'إيراد':t==='expense'?'مصروف':t==='debtcollect'?'تحصيل دين':'سداد دين'}
+
+function renderDashboard(){
+ let t=totals();
+ document.getElementById('stats').innerHTML=stat('إجمالي الإيرادات',t.income,'↙','الدخل والديون المحصلة')+stat('إجمالي المصاريف',t.expense,'↗','المصاريف والديون المسددة')+stat('الرصيد المتاح',t.balance,'◈','الإيرادات ناقص المصاريف')+stat('صافي الديون',t.to-t.by,'▣','لكِ مطروحاً منها عليكِ');
+ let recent=data.transactions.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6);
+ document.getElementById('recent').innerHTML=table(recent.map(x=>`<tr><td>${x.date}</td><td>${esc(x.description)}</td><td><span class="tag ${isPositive(x.type)?'in':'out'}">${typeName(x.type)}</span></td><td>${money(x.amount)}</td></tr>`),['التاريخ','الصنف','النوع','المبلغ']);
+ let expenses=data.transactions.filter(x=>x.type==='expense'),sum={};
+ expenses.forEach(x=>sum[x.category||'أخرى']=(sum[x.category||'أخرى']||0)+x.amount);
+ let max=Math.max(1,...Object.values(sum));
+ document.getElementById('expenseBreakdown').innerHTML=Object.keys(sum).length?Object.entries(sum).map(([k,v])=>`<div class="barrow"><span class="barlabel">${esc(k)}</span><div class="barbg"><div class="barfill" style="width:${v/max*100}%"></div></div><span class="barval">${money(v)}</span></div>`).join(''):'<div class="empty">لا توجد مصاريف بعد</div>';
+}
+
+window.renderTransactions = function(){
+ let q=(document.getElementById('searchTx').value||'').toLowerCase(),f=document.getElementById('typeFilter').value;
+ let a=data.transactions.filter(x=>(f==='all'||x.type===f)&&(`${x.description} ${x.person||''} ${x.category||''}`).toLowerCase().includes(q)).sort((a,b)=>b.date.localeCompare(a.date));
+ document.getElementById('txTable').innerHTML=table(a.map(x=>`<tr><td>${x.date}</td><td>${esc(x.description)}</td><td>${esc(x.person||'—')}</td><td><span class="tag ${isPositive(x.type)?'in':'out'}">${typeName(x.type)}</span></td><td>${esc(x.category||'—')}</td><td>${money(x.amount)}</td><td><div class="actions"><button class="btn secondary small" onclick="editTx('${x.id}')">تعديل</button><button class="btn danger small" onclick="delTx('${x.id}')">حذف</button></div></td></tr>`),['التاريخ','الصنف','الشخص/الجهة','النوع','التصنيف','المبلغ','إجراءات']);
+}
+
+window.openTx = function(item=null){
+ editId=item?.id||null;
+ document.getElementById('modalTitle').textContent=item?'تعديل حركة مالية':'تسجيل حركة مالية';
+ document.getElementById('modalBody').innerHTML=`<div class="formgrid">
+<div class="field"><label>نوع الحركة</label><select id="fType"><option value="expense" ${!item||item?.type==='expense'?'selected':''}>مصروف</option><option value="income" ${item?.type==='income'?'selected':''}>إيراد / دخل</option><option value="debtcollect" ${item?.type==='debtcollect'?'selected':''}>تحصيل دين (لي)</option><option value="debtpay" ${item?.type==='debtpay'?'selected':''}>سداد دين (عليّ)</option></select></div>
+<div class="field"><label>التاريخ</label><input id="fDate" type="date" value="${item?.date||today()}"></div>
+<div class="field"><label>المبلغ (د.ل)</label><input id="fAmount" type="number" min="0.01" step="0.01" value="${item?.amount??''}" placeholder="0.00"></div>
+<div class="field"><label>الصنف</label><input id="fDesc" value="${esc(item?.description||'')}" placeholder="مثلاً: راتب، مشتريات، فاتورة..."></div>
+<div class="field"><label>الشخص / الجهة</label><input id="fPerson" value="${esc(item?.person||'')}" placeholder="اسم الشخص أو المتجر"></div>
+<div class="field"><label>التصنيف</label><select id="fCategory"><option>عام</option><option>طعام ومشتريات</option><option>مواصلات</option><option>فواتير واتصالات</option><option>إيجار وسكن</option><option>صحة وعلاج</option><option>ملابس وعناية</option><option>هدايا ومناسبات</option><option>راتب / دخل</option><option>أخرى</option></select></div>
+<div class="field full"><label>طريقة الدفع</label><select id="fMethod"><option>نقداً</option><option>تحويل مصرفي</option><option>بطاقة</option><option>صك</option><option>أخرى</option></select></div>
+<div class="field full"><label>ملاحظات</label><textarea id="fNotes" rows="2">${esc(item?.notes||'')}</textarea></div></div>`;
+ if(item){document.getElementById('fCategory').value=item.category||'عام';document.getElementById('fMethod').value=item.method||'نقداً'}
+ document.getElementById('modalSave').onclick=saveTx;showModal();
+}
+
+async function saveTx(){
+ let amount=Number(val('fAmount'));
+ if(!val('fDesc').trim()||!amount||amount<=0||!val('fDate'))return alert('يرجى إدخال الصنف والتاريخ والمبلغ الصحيح.');
+ let id = editId || uid();
+ let obj={type:val('fType'),date:val('fDate'),amount,description:val('fDesc').trim(),person:val('fPerson').trim(),category:val('fCategory'),method:val('fMethod'),notes:val('fNotes'),updatedAt:new Date().toISOString()};
+ closeModal();
+ await setDoc(doc(db, "personal_transactions", id), obj);
+}
+window.editTx = id => openTx(data.transactions.find(x=>x.id===id));
+window.delTx = async id => {if(confirm('هل أنتِ متأكدة من حذف هذه الحركة؟')) await deleteDoc(doc(db, "personal_transactions", id))};
+
+window.openDebt = function(item=null){
+ editId=item?.id||null;
+ document.getElementById('modalTitle').textContent=item?'تعديل دين':'إضافة دين جديد';
+ document.getElementById('modalBody').innerHTML=`<div class="formgrid">
+<div class="field"><label>نوع الدين</label><select id="dDir"><option value="owed_to" ${item?.direction!=='owed_by'?'selected':''}>دين لي (مستحق لي)</option><option value="owed_by" ${item?.direction==='owed_by'?'selected':''}>دين عليّ (مستحق عليّ)</option></select></div>
+<div class="field"><label>اسم الشخص / الجهة</label><input id="dPerson" value="${esc(item?.person||'')}"></div>
+<div class="field"><label>تاريخ الدين</label><input id="dDate" type="date" value="${item?.date||today()}"></div>
+<div class="field"><label>إجمالي الدين (د.ل)</label><input id="dAmount" type="number" min="0.01" step=".01" value="${item?.amount??''}"></div>
+<div class="field full"><label>المبلغ المسدد سابقاً (د.ل)</label><input id="dPaid" type="number" min="0" step=".01" value="${item?.paid??0}"></div>
+<div class="field full"><label>سبب الدين / التفاصيل</label><textarea id="dDesc" rows="2">${esc(item?.description||'')}</textarea></div></div>`;
+ document.getElementById('modalSave').onclick=saveDebt;showModal();
+}
+
+async function saveDebt(){
+ let amount=Number(val('dAmount')),paid=Number(val('dPaid'));
+ if(!val('dPerson').trim()||!amount||amount<=0||paid<0||paid>amount)return alert('تحققي من الاسم والمبلغ، ويجب ألا يتجاوز المسدد إجمالي الدين.');
+ let id = editId || uid();
+ let obj={direction:val('dDir'),person:val('dPerson').trim(),date:val('dDate'),amount,paid,remaining:amount-paid,description:val('dDesc').trim()};
+ closeModal();
+ await setDoc(doc(db, "personal_debts", id), obj);
+}
+
+window.renderDebts = function(){
+ let f=document.getElementById('debtDirection').value,q=(document.getElementById('searchDebt').value||'').toLowerCase();
+ let a=data.debts.filter(x=>(f==='all'||x.direction===f)&&(`${x.person} ${x.description}`).toLowerCase().includes(q));
+ document.getElementById('debtTable').innerHTML=table(a.map(x=>`<tr><td>${x.date}</td><td>${esc(x.person)}</td><td><span class="tag debt">${x.direction==='owed_to'?'دين لي':'دين علينا'}</span></td><td>${esc(x.description||'—')}</td><td>${money(x.amount)}</td><td>${money(x.paid)}</td><td><b>${money(x.remaining)}</b></td><td><div class="actions"><button class="btn small" onclick="payDebt('${x.id}')">${x.direction==='owed_to'?'تحصيل':'سداد'}</button><button class="btn secondary small" onclick="editDebt('${x.id}')">تعديل</button><button class="btn danger small" onclick="delDebt('${x.id}')">حذف</button></div></td></tr>`),['التاريخ','الشخص/الجهة','الاتجاه','التفاصيل','الإجمالي','المسدد','المتبقي','إجراءات']);
+}
+window.editDebt = id => openDebt(data.debts.find(x=>x.id===id));
+window.delDebt = async id => {if(confirm('حذف سجل الدين؟')) await deleteDoc(doc(db, "personal_debts", id))};
+
+window.payDebt = async function(id){
+ let d=data.debts.find(x=>x.id===id);
+ let isOwedTo=d.direction==='owed_to';
+ let v=prompt((isOwedTo?'أدخلي المبلغ المحصّل من ':'أدخلي مبلغ السداد لـ ')+d.person+' (المتبقي '+money(d.remaining)+')');
+ if(v===null)return;
+ let n=Number(v);
+ if(!n||n<=0||n>d.remaining)return alert('المبلغ غير صحيح.');
+ let updatedDebt = { direction: d.direction, person: d.person, date: d.date, amount: d.amount, paid: d.paid+n, remaining: d.amount-(d.paid+n), description: d.description };
+ await setDoc(doc(db, "personal_debts", id), updatedDebt);
+ await setDoc(doc(db, "personal_transactions", uid()), {
+  type:isOwedTo?'debtcollect':'debtpay',
+  date:today(),
+  amount:n,
+  description:(isOwedTo?'تحصيل دين من: ':'سداد دين لـ: ')+d.person,
+  person:d.person,
+  category:isOwedTo?'تحصيل دين':'سداد دين',
+  method:'نقداً',
+  notes:'مرتبط بسجل دين'
+ });
+}
+
+function renderReports(){
+ let t=totals();
+ document.getElementById('reportStats').innerHTML=stat('الإيرادات',t.income,'↙')+stat('المصاريف',t.expense,'↗')+stat('ديون لي',t.to,'＋')+stat('ديون عليّ',t.by,'−');
+ let a=data.transactions.slice().sort((x,y)=>x.date.localeCompare(y.date));
+ document.getElementById('reportTable').innerHTML=table(a.map(x=>`<tr><td>${x.date}</td><td>${esc(x.description)}</td><td>${typeName(x.type)}</td><td>${money(x.amount)}</td></tr>`),['التاريخ','الصنف','النوع','المبلغ']);
+}
+
+window.saveWallet = function(){data.walletName=val('walletName').trim()||'محفظتي';localStorage.setItem('walletName',data.walletName);render();alert('تم حفظ الاسم.')}
+window.backup = function(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='personal-finance-backup-'+today()+'.json';a.click();URL.revokeObjectURL(a.href)}
+
+function val(id){return document.getElementById(id).value}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+window.showModal = () => document.getElementById('modal').classList.add('show');
+window.closeModal = () => document.getElementById('modal').classList.remove('show');
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+</script></body></html>
