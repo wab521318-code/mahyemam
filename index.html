@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#65409a"><title>محفظتي | الإدارة المالية الشخصية</title>
+<script src="https://gstatic.com"></script>
+<script src="https://gstatic.com"></script>
 <style>
 :root{--purple:#65409a;--deep:#43256d;--light:#f5f1fa;--line:#e8e0f0;--ink:#2d2438;--muted:#81758e;--green:#198754;--red:#c0445a;--gold:#b77a22}
 *{box-sizing:border-box}body{margin:0;background:#f7f5fa;color:var(--ink);font-family:Tahoma,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}
@@ -61,27 +63,23 @@ main{min-width:0}.topbar{height:76px;background:white;border-bottom:1px solid va
 </main></div>
 <div class="modalback" id="modal"><div class="modal"><div class="modalhead"><h3 id="modalTitle">إضافة حركة</h3><button class="x" onclick="closeModal()">✕</button></div><div id="modalBody"></div><div class="modalfoot"><button class="btn" id="modalSave">حفظ</button><button class="btn secondary" onclick="closeModal()">إلغاء</button></div></div></div>
 
-<script type="module">
-import { initializeApp } from "https://gstatic.com";
-import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot } from "https://gstatic.com";
-
+<script>
 const firebaseConfig = {
   apiKey: "AIzaSyAdiYF_mC10BZOaZmd8oLMPYrFMpoiFrHE",
   authDomain: "firebaseapp.com",
   projectId: "mahyemam-wallet",
   storageBucket: "mahyemam-wallet.firebasestorage.app",
   messagingSenderId: "293678360856",
-  appId: "1:293678360856:web:27ba97967cd3db9d9e566d",
-  measurementId: "G-YS33620QML"
+  appId: "1:293678360856:web:27ba97967cd3db9d9e566d"
 };
 
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
 
 let data = { transactions: [], debts: [], walletName: localStorage.getItem('walletName') || 'محفظتي' };
 let page = 'dashboard', editId = null;
 
-onSnapshot(collection(db, "personal_transactions"), (snap) => {
+db.collection("personal_transactions").onSnapshot((snap) => {
   data.transactions = snap.docs.map(d => ({ id: d.id, ...d.data() }));
   document.getElementById('syncStatus').textContent = '☁️ متصل بالسحابة';
   render();
@@ -90,7 +88,7 @@ onSnapshot(collection(db, "personal_transactions"), (snap) => {
   console.error(err);
 });
 
-onSnapshot(collection(db, "personal_debts"), (snap) => {
+db.collection("personal_debts").onSnapshot((snap) => {
   data.debts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
   render();
 });
@@ -110,7 +108,7 @@ function totals(){
 }
 function stat(label,val,icon,sub=''){return `<div class="stat"><div class="stathead"><span>${label}</span><span class="ico">${icon}</span></div><div class="amount">${money(val)}</div><small>${sub}</small></div>`}
 
-window.render = function(){
+function render(){
  document.getElementById('sideTitle').textContent=data.walletName||'محفظتي';
  document.querySelectorAll('.page').forEach(x=>x.classList.toggle('hidden',x.id!==page));
  document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.page===page));
@@ -138,13 +136,13 @@ function renderDashboard(){
  document.getElementById('expenseBreakdown').innerHTML=Object.keys(sum).length?Object.entries(sum).map(([k,v])=>`<div class="barrow"><span class="barlabel">${esc(k)}</span><div class="barbg"><div class="barfill" style="width:${v/max*100}%"></div></div><span class="barval">${money(v)}</span></div>`).join(''):'<div class="empty">لا توجد مصاريف بعد</div>';
 }
 
-window.renderTransactions = function(){
+function renderTransactions(){
  let q=(document.getElementById('searchTx').value||'').toLowerCase(),f=document.getElementById('typeFilter').value;
  let a=data.transactions.filter(x=>(f==='all'||x.type===f)&&(`${x.description} ${x.person||''} ${x.category||''}`).toLowerCase().includes(q)).sort((a,b)=>b.date.localeCompare(a.date));
  document.getElementById('txTable').innerHTML=table(a.map(x=>`<tr><td>${x.date}</td><td>${esc(x.description)}</td><td>${esc(x.person||'—')}</td><td><span class="tag ${isPositive(x.type)?'in':'out'}">${typeName(x.type)}</span></td><td>${esc(x.category||'—')}</td><td>${money(x.amount)}</td><td><div class="actions"><button class="btn secondary small" onclick="editTx('${x.id}')">تعديل</button><button class="btn danger small" onclick="delTx('${x.id}')">حذف</button></div></td></tr>`),['التاريخ','الصنف','الشخص/الجهة','النوع','التصنيف','المبلغ','إجراءات']);
 }
 
-window.openTx = function(item=null){
+function openTx(item=null){
  editId=item?.id||null;
  document.getElementById('modalTitle').textContent=item?'تعديل حركة مالية':'تسجيل حركة مالية';
  document.getElementById('modalBody').innerHTML=`<div class="formgrid">
@@ -166,12 +164,12 @@ async function saveTx(){
  let id = editId || uid();
  let obj={type:val('fType'),date:val('fDate'),amount,description:val('fDesc').trim(),person:val('fPerson').trim(),category:val('fCategory'),method:val('fMethod'),notes:val('fNotes'),updatedAt:new Date().toISOString()};
  closeModal();
- await setDoc(doc(db, "personal_transactions", id), obj);
+ await db.collection("personal_transactions").doc(id).set(obj);
 }
-window.editTx = id => openTx(data.transactions.find(x=>x.id===id));
-window.delTx = async id => {if(confirm('هل أنتِ متأكدة من حذف هذه الحركة؟')) await deleteDoc(doc(db, "personal_transactions", id))};
+function editTx(id){openTx(data.transactions.find(x=>x.id===id))}
+async function delTx(id){if(confirm('هل أنتِ متأكدة من حذف هذه الحركة؟')) await db.collection("personal_transactions").doc(id).delete()}
 
-window.openDebt = function(item=null){
+function openDebt(item=null){
  editId=item?.id||null;
  document.getElementById('modalTitle').textContent=item?'تعديل دين':'إضافة دين جديد';
  document.getElementById('modalBody').innerHTML=`<div class="formgrid">
@@ -190,18 +188,18 @@ async function saveDebt(){
  let id = editId || uid();
  let obj={direction:val('dDir'),person:val('dPerson').trim(),date:val('dDate'),amount,paid,remaining:amount-paid,description:val('dDesc').trim()};
  closeModal();
- await setDoc(doc(db, "personal_debts", id), obj);
+ await db.collection("personal_debts").doc(id).set(obj);
 }
 
-window.renderDebts = function(){
+function renderDebts(){
  let f=document.getElementById('debtDirection').value,q=(document.getElementById('searchDebt').value||'').toLowerCase();
  let a=data.debts.filter(x=>(f==='all'||x.direction===f)&&(`${x.person} ${x.description}`).toLowerCase().includes(q));
  document.getElementById('debtTable').innerHTML=table(a.map(x=>`<tr><td>${x.date}</td><td>${esc(x.person)}</td><td><span class="tag debt">${x.direction==='owed_to'?'دين لي':'دين علينا'}</span></td><td>${esc(x.description||'—')}</td><td>${money(x.amount)}</td><td>${money(x.paid)}</td><td><b>${money(x.remaining)}</b></td><td><div class="actions"><button class="btn small" onclick="payDebt('${x.id}')">${x.direction==='owed_to'?'تحصيل':'سداد'}</button><button class="btn secondary small" onclick="editDebt('${x.id}')">تعديل</button><button class="btn danger small" onclick="delDebt('${x.id}')">حذف</button></div></td></tr>`),['التاريخ','الشخص/الجهة','الاتجاه','التفاصيل','الإجمالي','المسدد','المتبقي','إجراءات']);
 }
-window.editDebt = id => openDebt(data.debts.find(x=>x.id===id));
-window.delDebt = async id => {if(confirm('حذف سجل الدين؟')) await deleteDoc(doc(db, "personal_debts", id))};
+function editDebt(id){openDebt(data.debts.find(x=>x.id===id))}
+async function delDebt(id){if(confirm('حذف سجل الدين؟')) await db.collection("personal_debts").doc(id).delete()}
 
-window.payDebt = async function(id){
+async function payDebt(id){
  let d=data.debts.find(x=>x.id===id);
  let isOwedTo=d.direction==='owed_to';
  let v=prompt((isOwedTo?'أدخلي المبلغ المحصّل من ':'أدخلي مبلغ السداد لـ ')+d.person+' (المتبقي '+money(d.remaining)+')');
@@ -209,8 +207,8 @@ window.payDebt = async function(id){
  let n=Number(v);
  if(!n||n<=0||n>d.remaining)return alert('المبلغ غير صحيح.');
  let updatedDebt = { direction: d.direction, person: d.person, date: d.date, amount: d.amount, paid: d.paid+n, remaining: d.amount-(d.paid+n), description: d.description };
- await setDoc(doc(db, "personal_debts", id), updatedDebt);
- await setDoc(doc(db, "personal_transactions", uid()), {
+ await db.collection("personal_debts").doc(id).set(updatedDebt);
+ await db.collection("personal_transactions").doc(uid()).set({
   type:isOwedTo?'debtcollect':'debtpay',
   date:today(),
   amount:n,
@@ -229,14 +227,14 @@ function renderReports(){
  document.getElementById('reportTable').innerHTML=table(a.map(x=>`<tr><td>${x.date}</td><td>${esc(x.description)}</td><td>${typeName(x.type)}</td><td>${money(x.amount)}</td></tr>`),['التاريخ','الصنف','النوع','المبلغ']);
 }
 
-window.saveWallet = function(){data.walletName=val('walletName').trim()||'محفظتي';localStorage.setItem('walletName',data.walletName);render();alert('تم حفظ الاسم.')}
-window.backup = function(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='personal-finance-backup-'+today()+'.json';a.click();URL.revokeObjectURL(a.href)}
+function saveWallet(){data.walletName=val('walletName').trim()||'محفظتي';localStorage.setItem('walletName',data.walletName);render();alert('تم حفظ الاسم.')}
+function backup(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='personal-finance-backup-'+today()+'.json';a.click();URL.revokeObjectURL(a.href)}
 
 function val(id){return document.getElementById(id).value}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-window.showModal = () => document.getElementById('modal').classList.add('show');
-window.closeModal = () => document.getElementById('modal').classList.remove('show');
+function showModal(){document.getElementById('modal').classList.add('show')}
+function closeModal(){document.getElementById('modal').classList.remove('show')}
 document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
 render();
 </script></body></html>
