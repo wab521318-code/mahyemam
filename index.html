@@ -67,7 +67,7 @@ import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot } from "ht
 
 const firebaseConfig = {
   apiKey: "AIzaSyAdiYF_mC10BZOaZmd8oLMPYrFMpoiFrHE",
-  authDomain: "mahyemam-wallet.firebaseapp.com",
+  authDomain: "firebaseapp.com",
   projectId: "mahyemam-wallet",
   storageBucket: "mahyemam-wallet.firebasestorage.app",
   messagingSenderId: "293678360856",
@@ -81,7 +81,6 @@ const db = getFirestore(app);
 let data = { transactions: [], debts: [], walletName: localStorage.getItem('walletName') || 'محفظتي' };
 let page = 'dashboard', editId = null;
 
-// الاستماع للتحديثات الفورية من Firebase
 onSnapshot(collection(db, "personal_transactions"), (snap) => {
   data.transactions = snap.docs.map(d => ({ id: d.id, ...d.data() }));
   document.getElementById('syncStatus').textContent = '☁️ متصل بالسحابة';
@@ -239,4 +238,5 @@ function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 window.showModal = () => document.getElementById('modal').classList.add('show');
 window.closeModal = () => document.getElementById('modal').classList.remove('show');
 document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+render();
 </script></body></html>
