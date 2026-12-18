@@ -3,8 +3,6 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#65409a"><title>محفظتي | الإدارة المالية الشخصية</title>
-<script src="https://gstatic.com"></script>
-<script src="https://gstatic.com"></script>
 <style>
 :root{--purple:#65409a;--deep:#43256d;--light:#f5f1fa;--line:#e8e0f0;--ink:#2d2438;--muted:#81758e;--green:#198754;--red:#c0445a;--gold:#b77a22}
 *{box-sizing:border-box}body{margin:0;background:#f7f5fa;color:var(--ink);font-family:Tahoma,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}
@@ -64,34 +62,15 @@ main{min-width:0}.topbar{height:76px;background:white;border-bottom:1px solid va
 <div class="modalback" id="modal"><div class="modal"><div class="modalhead"><h3 id="modalTitle">إضافة حركة</h3><button class="x" onclick="closeModal()">✕</button></div><div id="modalBody"></div><div class="modalfoot"><button class="btn" id="modalSave">حفظ</button><button class="btn secondary" onclick="closeModal()">إلغاء</button></div></div></div>
 
 <script>
-const firebaseConfig = {
-  apiKey: "AIzaSyAdiYF_mC10BZOaZmd8oLMPYrFMpoiFrHE",
-  authDomain: "firebaseapp.com",
-  projectId: "mahyemam-wallet",
-  storageBucket: "mahyemam-wallet.firebasestorage.app",
-  messagingSenderId: "293678360856",
-  appId: "1:293678360856:web:27ba97967cd3db9d9e566d"
-};
+const KEY = 'personal_finance_v1';
+let data = loadLocal();
+let page = 'dashboard', editId = null, db = null;
 
-firebase.initializeApp(firebaseConfig);
-const db = firebase.firestore();
-
-let data = { transactions: [], debts: [], walletName: localStorage.getItem('walletName') || 'محفظتي' };
-let page = 'dashboard', editId = null;
-
-db.collection("personal_transactions").onSnapshot((snap) => {
-  data.transactions = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-  document.getElementById('syncStatus').textContent = '☁️ متصل بالسحابة';
-  render();
-}, (err) => {
-  document.getElementById('syncStatus').textContent = '⚠️ خطأ في الاتصال';
-  console.error(err);
-});
-
-db.collection("personal_debts").onSnapshot((snap) => {
-  data.debts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-  render();
-});
+function loadLocal(){
+  try { return JSON.parse(localStorage.getItem(KEY)) || { transactions: [], debts: [], walletName: 'محفظتي' }; }
+  catch(e) { return { transactions: [], debts: [], walletName: 'محفظتي' }; }
+}
+function saveLocal(){ localStorage.setItem(KEY, JSON.stringify(data)); }
 
 const money = n => (Number(n)||0).toLocaleString('ar-LY',{minimumFractionDigits:2,maximumFractionDigits:2})+' د.ل';
 const today = () => new Date().toISOString().slice(0,10);
@@ -158,16 +137,17 @@ function openTx(item=null){
  document.getElementById('modalSave').onclick=saveTx;showModal();
 }
 
-async function saveTx(){
+function saveTx(){
  let amount=Number(val('fAmount'));
  if(!val('fDesc').trim()||!amount||amount<=0||!val('fDate'))return alert('يرجى إدخال الصنف والتاريخ والمبلغ الصحيح.');
  let id = editId || uid();
- let obj={type:val('fType'),date:val('fDate'),amount,description:val('fDesc').trim(),person:val('fPerson').trim(),category:val('fCategory'),method:val('fMethod'),notes:val('fNotes'),updatedAt:new Date().toISOString()};
- closeModal();
- await db.collection("personal_transactions").doc(id).set(obj);
+ let obj={id,type:val('fType'),date:val('fDate'),amount,description:val('fDesc').trim(),person:val('fPerson').trim(),category:val('fCategory'),method:val('fMethod'),notes:val('fNotes'),updatedAt:new Date().toISOString()};
+ if(editId){let i=data.transactions.findIndex(x=>x.id===editId);data.transactions[i]=obj}else data.transactions.push(obj);
+ saveLocal();closeModal();render();
+ if(db) db.collection("personal_transactions").doc(id).set(obj);
 }
 function editTx(id){openTx(data.transactions.find(x=>x.id===id))}
-async function delTx(id){if(confirm('هل أنتِ متأكدة من حذف هذه الحركة؟')) await db.collection("personal_transactions").doc(id).delete()}
+function delTx(id){if(confirm('هل أنتِ متأكدة من حذف هذه الحركة؟')){data.transactions=data.transactions.filter(x=>x.id!==id);saveLocal();render();if(db)db.collection("personal_transactions").doc(id).delete()}}
 
 function openDebt(item=null){
  editId=item?.id||null;
@@ -182,13 +162,14 @@ function openDebt(item=null){
  document.getElementById('modalSave').onclick=saveDebt;showModal();
 }
 
-async function saveDebt(){
+function saveDebt(){
  let amount=Number(val('dAmount')),paid=Number(val('dPaid'));
  if(!val('dPerson').trim()||!amount||amount<=0||paid<0||paid>amount)return alert('تحققي من الاسم والمبلغ، ويجب ألا يتجاوز المسدد إجمالي الدين.');
  let id = editId || uid();
- let obj={direction:val('dDir'),person:val('dPerson').trim(),date:val('dDate'),amount,paid,remaining:amount-paid,description:val('dDesc').trim()};
- closeModal();
- await db.collection("personal_debts").doc(id).set(obj);
+ let obj={id,direction:val('dDir'),person:val('dPerson').trim(),date:val('dDate'),amount,paid,remaining:amount-paid,description:val('dDesc').trim()};
+ if(editId){let i=data.debts.findIndex(x=>x.id===editId);data.debts[i]=obj}else data.debts.push(obj);
+ saveLocal();closeModal();render();
+ if(db) db.collection("personal_debts").doc(id).set(obj);
 }
 
 function renderDebts(){
@@ -197,27 +178,23 @@ function renderDebts(){
  document.getElementById('debtTable').innerHTML=table(a.map(x=>`<tr><td>${x.date}</td><td>${esc(x.person)}</td><td><span class="tag debt">${x.direction==='owed_to'?'دين لي':'دين علينا'}</span></td><td>${esc(x.description||'—')}</td><td>${money(x.amount)}</td><td>${money(x.paid)}</td><td><b>${money(x.remaining)}</b></td><td><div class="actions"><button class="btn small" onclick="payDebt('${x.id}')">${x.direction==='owed_to'?'تحصيل':'سداد'}</button><button class="btn secondary small" onclick="editDebt('${x.id}')">تعديل</button><button class="btn danger small" onclick="delDebt('${x.id}')">حذف</button></div></td></tr>`),['التاريخ','الشخص/الجهة','الاتجاه','التفاصيل','الإجمالي','المسدد','المتبقي','إجراءات']);
 }
 function editDebt(id){openDebt(data.debts.find(x=>x.id===id))}
-async function delDebt(id){if(confirm('حذف سجل الدين؟')) await db.collection("personal_debts").doc(id).delete()}
+function delDebt(id){if(confirm('حذف سجل الدين؟')){data.debts=data.debts.filter(x=>x.id!==id);saveLocal();render();if(db)db.collection("personal_debts").doc(id).delete()}}
 
-async function payDebt(id){
+function payDebt(id){
  let d=data.debts.find(x=>x.id===id);
  let isOwedTo=d.direction==='owed_to';
  let v=prompt((isOwedTo?'أدخلي المبلغ المحصّل من ':'أدخلي مبلغ السداد لـ ')+d.person+' (المتبقي '+money(d.remaining)+')');
  if(v===null)return;
  let n=Number(v);
  if(!n||n<=0||n>d.remaining)return alert('المبلغ غير صحيح.');
- let updatedDebt = { direction: d.direction, person: d.person, date: d.date, amount: d.amount, paid: d.paid+n, remaining: d.amount-(d.paid+n), description: d.description };
- await db.collection("personal_debts").doc(id).set(updatedDebt);
- await db.collection("personal_transactions").doc(uid()).set({
-  type:isOwedTo?'debtcollect':'debtpay',
-  date:today(),
-  amount:n,
-  description:(isOwedTo?'تحصيل دين من: ':'سداد دين لـ: ')+d.person,
-  person:d.person,
-  category:isOwedTo?'تحصيل دين':'سداد دين',
-  method:'نقداً',
-  notes:'مرتبط بسجل دين'
- });
+ d.paid+=n;d.remaining=d.amount-d.paid;
+ let txObj={id:uid(),type:isOwedTo?'debtcollect':'debtpay',date:today(),amount:n,description:(isOwedTo?'تحصيل دين من: ':'سداد دين لـ: ')+d.person,person:d.person,category:isOwedTo?'تحصيل دين':'سداد دين',method:'نقداً',notes:'مرتبط بسجل دين'};
+ data.transactions.push(txObj);
+ saveLocal();render();
+ if(db){
+   db.collection("personal_debts").doc(id).set(d);
+   db.collection("personal_transactions").doc(txObj.id).set(txObj);
+ }
 }
 
 function renderReports(){
@@ -227,7 +204,7 @@ function renderReports(){
  document.getElementById('reportTable').innerHTML=table(a.map(x=>`<tr><td>${x.date}</td><td>${esc(x.description)}</td><td>${typeName(x.type)}</td><td>${money(x.amount)}</td></tr>`),['التاريخ','الصنف','النوع','المبلغ']);
 }
 
-function saveWallet(){data.walletName=val('walletName').trim()||'محفظتي';localStorage.setItem('walletName',data.walletName);render();alert('تم حفظ الاسم.')}
+function saveWallet(){data.walletName=val('walletName').trim()||'محفظتي';saveLocal();render();alert('تم حفظ الاسم.')}
 function backup(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='personal-finance-backup-'+today()+'.json';a.click();URL.revokeObjectURL(a.href)}
 
 function val(id){return document.getElementById(id).value}
@@ -236,5 +213,36 @@ function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 function showModal(){document.getElementById('modal').classList.add('show')}
 function closeModal(){document.getElementById('modal').classList.remove('show')}
 document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+
 render();
+
+// تحميل مكتبات Firebase ديناميكياً لمنع انقطاع الرابط
+function loadScript(src){return new Promise((res,rej)=>{let s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+(async function initCloud(){
+  const base = ['https://gstatic.com', 'firebasejs', '10.12.2'].join('/');
+  try {
+    await loadScript(base + '/firebase-app-compat.js');
+    await loadScript(base + '/firebase-firestore-compat.js');
+    firebase.initializeApp({
+      apiKey: "AIzaSyAdiYF_mC10BZOaZmd8oLMPYrFMpoiFrHE",
+      authDomain: "firebaseapp.com",
+      projectId: "mahyemam-wallet",
+      storageBucket: "mahyemam-wallet.firebasestorage.app",
+      messagingSenderId: "293678360856",
+      appId: "1:293678360856:web:27ba97967cd3db9d9e566d"
+    });
+    db = firebase.firestore();
+    db.collection("personal_transactions").onSnapshot(snap => {
+      data.transactions = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      saveLocal(); render();
+      document.getElementById('syncStatus').textContent = '☁️ متصل بالسحابة';
+    });
+    db.collection("personal_debts").onSnapshot(snap => {
+      data.debts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      saveLocal(); render();
+    });
+  } catch(e) {
+    document.getElementById('syncStatus').textContent = '💾 حفظ محلي';
+  }
+})();
 </script></body></html>
