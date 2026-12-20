@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>الإدارة المالية | المنزل والمشروع الخاص</title>
   <style>
     :root {
@@ -14,6 +14,7 @@
       --muted: #64748b;
       --green: #16a34a;
       --red: #dc2626;
+      --amber: #d97706;
       --border: #e2e8f0;
     }
     body.theme-project {
@@ -21,67 +22,112 @@
       --primary-light: #dbeafe;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 30px; }
     
-    /* شريط التبديل العلوي بين المنزل والمشروع */
+    /* شريط التبديل العلوي */
     .wallet-switcher-bar {
-      background: #0f172a; color: #fff; padding: 12px 20px;
+      background: #0f172a; color: #fff; padding: 10px 15px;
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
     }
-    .switcher-btns { display: flex; gap: 10px; }
+    .switcher-btns { display: flex; gap: 8px; flex: 1; min-width: 280px; }
     .switch-btn {
-      padding: 10px 18px; border: 2px solid transparent; border-radius: 10px;
-      cursor: pointer; font-weight: bold; font-size: 15px; background: #1e293b; color: #cbd5e1;
-      transition: 0.2s;
+      flex: 1; padding: 11px 12px; border: 2px solid transparent; border-radius: 10px;
+      cursor: pointer; font-weight: bold; font-size: 14px; background: #1e293b; color: #cbd5e1;
+      transition: 0.2s; text-align: center;
     }
     .switch-btn.active-home { background: #0f766e; color: #fff; border-color: #5eead4; }
     .switch-btn.active-project { background: #1d4ed8; color: #fff; border-color: #93c5fd; }
 
-    .status-badge { font-size: 13px; background: #1e293b; padding: 6px 12px; border-radius: 20px; color: #4ade80; }
+    .status-badge { font-size: 12px; background: #1e293b; padding: 5px 10px; border-radius: 20px; color: #4ade80; }
 
-    /* القائمة الرئيسية */
+    /* القائمة الرئيسية المتجاوبة */
     .navbar {
       background: var(--card); border-bottom: 1px solid var(--border);
-      padding: 12px 20px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+      padding: 10px 15px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 100;
     }
-    .brand { font-size: 18px; font-weight: 800; color: var(--primary); }
-    .nav-links { display: flex; flex-wrap: wrap; gap: 6px; }
+    .brand { font-size: 16px; font-weight: 800; color: var(--primary); }
+    .nav-links {
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px;
+      scrollbar-width: none; -ms-overflow-style: none;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
     .nav-btn {
-      background: transparent; border: none; padding: 8px 14px; border-radius: 8px;
-      cursor: pointer; font-weight: 600; color: var(--text);
+      background: #f8fafc; border: 1px solid var(--border); padding: 8px 12px; border-radius: 8px;
+      cursor: pointer; font-weight: 600; color: var(--text); white-space: nowrap; font-size: 13px;
     }
-    .nav-btn.active { background: var(--primary); color: #fff; }
+    .nav-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    .container { max-width: 1100px; margin: 20px auto; padding: 0 15px; }
+    .container { max-width: 1100px; margin: 16px auto; padding: 0 12px; }
     .section { display: none; }
     .section.active { display: block; }
 
     /* البطاقات الإحصائية */
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin-bottom: 20px; }
-    .card { background: var(--card); padding: 18px; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
-    .card h4 { margin: 0 0 8px; color: var(--muted); font-size: 14px; }
-    .card .val { font-size: 24px; font-weight: 800; }
+    .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
+    @media (min-width: 768px) {
+      .grid-4 { grid-template-columns: repeat(4, 1fr); gap: 15px; }
+    }
+    .card { background: var(--card); padding: 15px; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(0,0,0,0.04); margin-bottom: 15px; }
+    .card h4 { margin: 0 0 6px; color: var(--muted); font-size: 13px; }
+    .card .val { font-size: 20px; font-weight: 800; }
+    @media (min-width: 768px) { .card .val { font-size: 24px; } }
+
     .text-green { color: var(--green); }
     .text-red { color: var(--red); }
     .text-primary { color: var(--primary); }
 
     /* الأزرار والنماذج */
     .btn {
-      background: var(--primary); color: #fff; border: none; padding: 10px 16px;
-      border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 14px;
+      background: var(--primary); color: #fff; border: none; padding: 11px 16px;
+      border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
     }
     .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
-    .btn-danger { background: var(--red); color: #fff; padding: 5px 10px; font-size: 12px; }
-    .btn-success { background: var(--green); color: #fff; padding: 5px 10px; font-size: 12px; }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 6px; }
+    .btn-edit { background: var(--amber); color: #fff; }
+    .btn-danger { background: var(--red); color: #fff; }
+    .btn-success { background: var(--green); color: #fff; }
 
-    .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .form-row { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 10px; }
+    @media (min-width: 640px) {
+      .form-row { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 900px) {
+      .form-row { grid-template-columns: repeat(4, 1fr); }
+      .form-row-2 { grid-template-columns: 2fr 1fr; }
+    }
     input, select {
-      width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px;
+      width: 100%; padding: 11px; border: 1px solid var(--border); border-radius: 8px; font-size: 15px; background: #fff;
+    }
+    .edit-banner {
+      background: #fef3c7; color: #92400e; padding: 8px 12px; border-radius: 8px;
+      font-size: 13px; font-weight: bold; margin-bottom: 10px; display: none;
     }
 
-    table { width: 100%; border-collapse: collapse; margin-top: 12px; background: var(--card); border-radius: 10px; overflow: hidden; }
-    th, td { padding: 12px; text-align: right; border-bottom: 1px solid var(--border); font-size: 14px; }
+    /* الجداول المتجاوبة */
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    th, td { padding: 11px 10px; text-align: right; border-bottom: 1px solid var(--border); font-size: 14px; }
     th { background: #f8fafc; color: var(--muted); }
+    .action-btns { display: flex; gap: 5px; flex-wrap: wrap; }
+
+    /* تحويل الجدول لبطاقات في شاشة الهاتف */
+    @media (max-width: 680px) {
+      table.responsive-table thead { display: none; }
+      table.responsive-table, table.responsive-table tbody, table.responsive-table tr, table.responsive-table td {
+        display: block; width: 100%;
+      }
+      table.responsive-table tr {
+        background: #f8fafc; border: 1px solid var(--border); border-radius: 10px;
+        padding: 10px; margin-bottom: 10px;
+      }
+      table.responsive-table td {
+        display: flex; justify-content: space-between; align-items: center;
+        padding: 6px 4px; border-bottom: 1px dashed #e2e8f0; text-align: left;
+      }
+      table.responsive-table td:last-child { border-bottom: none; padding-top: 10px; justify-content: flex-end; }
+      table.responsive-table td::before {
+        content: attr(data-label); font-weight: bold; color: var(--muted); font-size: 12px; text-align: right;
+      }
+    }
 
     @media print {
       .wallet-switcher-bar, .navbar, .no-print { display: none !important; }
@@ -92,13 +138,13 @@
 </head>
 <body>
 
-  <!-- شريط اختيار المحفظة (المنزل أو المشروع الخاص) -->
+  <!-- شريط اختيار المحفظة -->
   <div class="wallet-switcher-bar">
     <div class="switcher-btns">
       <button id="btn-home" class="switch-btn active-home" onclick="switchWallet('home')">🏠 مصاريف وإيرادات المنزل</button>
       <button id="btn-project" class="switch-btn" onclick="switchWallet('project')">💼 مشروع خاص</button>
     </div>
-    <div class="status-badge" id="sync-status">● محفوظ محلياً وجاهز</div>
+    <div class="status-badge">● محفوظ تلقائياً</div>
   </div>
 
   <!-- القائمة الرئيسية -->
@@ -106,10 +152,10 @@
     <div class="brand" id="current-wallet-title">🏠 مصاريف وإيرادات المنزل</div>
     <div class="nav-links">
       <button class="nav-btn active" onclick="showTab('dashboard', this)">▦ لوحة التحكم</button>
-      <button class="nav-btn" onclick="showTab('transactions', this)">⇄ الحركات المالية</button>
+      <button class="nav-btn" onclick="showTab('transactions', this)">⇄ الحركات</button>
       <button class="nav-btn" onclick="showTab('debts', this)">◈ الديون</button>
       <button class="nav-btn" onclick="showTab('reports', this)">▤ التقارير</button>
-      <button class="nav-btn" onclick="showTab('settings', this)">⚙ الإعدادات والنسخ</button>
+      <button class="nav-btn" onclick="showTab('settings', this)">⚙ النسخ الاحتياطي</button>
     </div>
   </nav>
 
@@ -123,7 +169,7 @@
           <div class="val text-primary" id="stat-balance">0.00 د.ل</div>
         </div>
         <div class="card">
-          <h4>إجمالي الإيرادات / الدخل</h4>
+          <h4>إجمالي الإيرادات</h4>
           <div class="val text-green" id="stat-income">0.00 د.ل</div>
         </div>
         <div class="card">
@@ -137,11 +183,11 @@
       </div>
 
       <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <h3 style="margin:0;">آخر الحركات في هذا الحساب</h3>
-          <button class="btn no-print" onclick="showTab('transactions', document.querySelectorAll('.nav-btn')[1])">＋ تسجيل حركة جديدة</button>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+          <h3 style="margin:0; font-size:16px;">آخر الحركات في هذا الحساب</h3>
+          <button class="btn btn-sm no-print" onclick="showTab('transactions', document.querySelectorAll('.nav-btn')[1])">＋ تسجيل حركة</button>
         </div>
-        <table>
+        <table class="responsive-table">
           <thead>
             <tr><th>التاريخ</th><th>النوع</th><th>التصنيف / البيان</th><th>المبلغ</th></tr>
           </thead>
@@ -150,10 +196,11 @@
       </div>
     </div>
 
-    <!-- 2. الحركات المالية -->
+    <!-- 2. الحركات المالية (إضافة + تعديل) -->
     <div id="transactions" class="section">
-      <div class="card no-print" style="margin-bottom:20px;">
-        <h3 style="margin-top:0;">إضافة حركة مالية جديدة</h3>
+      <div class="card no-print" id="tx-form-card">
+        <h3 style="margin-top:0; font-size:16px;" id="tx-form-title">إضافة حركة مالية جديدة</h3>
+        <div class="edit-banner" id="tx-edit-banner">✏️ أنت الآن في وضع تعديل حركة سابقة</div>
         <div class="form-row">
           <select id="tx-type">
             <option value="income">إيراد / دخل (+)</option>
@@ -161,60 +208,67 @@
             <option value="debt_in">تحصيل دين لي (+)</option>
             <option value="debt_out">سداد دين عليّ (-)</option>
           </select>
-          <input type="number" id="tx-amount" placeholder="المبلغ (د.ل)" step="0.01" />
-          <input type="text" id="tx-category" placeholder="التصنيف (مثلاً: مواد غذائية، بضاعة، راتب...)" />
+          <input type="number" id="tx-amount" placeholder="المبلغ (د.ل)" step="0.01" inputmode="decimal" />
+          <input type="text" id="tx-category" placeholder="التصنيف (مواد غذائية، بضاعة...)" />
           <input type="date" id="tx-date" />
         </div>
-        <div class="form-row">
+        <div class="form-row form-row-2">
           <input type="text" id="tx-note" placeholder="ملاحظات إضافية (اختياري)" />
-          <button class="btn" onclick="addTransaction()">حفظ الحركة</button>
+          <div style="display:flex; gap:8px;">
+            <button class="btn" style="flex:1;" id="tx-submit-btn" onclick="saveTransaction()">حفظ الحركة</button>
+            <button class="btn btn-outline" id="tx-cancel-btn" style="display:none;" onclick="cancelEditTx()">إلغاء</button>
+          </div>
         </div>
       </div>
 
       <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-          <h3 style="margin:0;">سجل الحركات المالية</h3>
-          <div class="no-print" style="display:flex; gap:8px;">
-            <select id="filter-type" onchange="renderAll()" style="width:auto;">
-              <option value="all">كل أنواع الحركات</option>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+          <h3 style="margin:0; font-size:16px;">سجل الحركات المالية</h3>
+          <div class="no-print" style="display:flex; gap:8px; width:100%; max-width:340px;">
+            <select id="filter-type" onchange="renderAll()" style="padding:8px; font-size:13px;">
+              <option value="all">كل الحركات</option>
               <option value="income">إيراد / دخل</option>
               <option value="expense">مصروف</option>
               <option value="debt_in">تحصيل دين (لي)</option>
               <option value="debt_out">سداد دين (عليّ)</option>
             </select>
-            <button class="btn btn-outline" onclick="window.print()">🖨 طباعة القائمة</button>
+            <button class="btn btn-outline btn-sm" onclick="window.print()">🖨 طباعة</button>
           </div>
         </div>
-        <table>
+        <table class="responsive-table">
           <thead>
-            <tr><th>التاريخ</th><th>النوع</th><th>التصنيف</th><th>ملاحظات</th><th>المبلغ</th><th class="no-print">إجراء</th></tr>
+            <tr><th>التاريخ</th><th>النوع</th><th>التصنيف</th><th>ملاحظات</th><th>المبلغ</th><th class="no-print">إجراءات</th></tr>
           </thead>
           <tbody id="all-tx-body"></tbody>
         </table>
       </div>
     </div>
 
-    <!-- 3. إدارة الديون -->
+    <!-- 3. إدارة الديون (إضافة + تعديل) -->
     <div id="debts" class="section">
-      <div class="card no-print" style="margin-bottom:20px;">
-        <h3 style="margin-top:0;">تسجيل دين جديد (خاص بهذا الحساب فقط)</h3>
+      <div class="card no-print" id="debt-form-card">
+        <h3 style="margin-top:0; font-size:16px;" id="debt-form-title">تسجيل دين جديد</h3>
+        <div class="edit-banner" id="debt-edit-banner">✏️ أنت الآن في وضع تعديل دين مسجل</div>
         <div class="form-row">
           <select id="debt-type">
-            <option value="for_me">دين لي (مستحق لي عند الغير)</option>
-            <option value="on_me">دين عليّ (مستحق عليّ للغير)</option>
+            <option value="for_me">دين لي (مستحق لي)</option>
+            <option value="on_me">دين عليّ (مستحق عليّ)</option>
           </select>
           <input type="text" id="debt-person" placeholder="اسم الشخص أو الجهة" />
-          <input type="number" id="debt-amount" placeholder="المبلغ (د.ل)" step="0.01" />
+          <input type="number" id="debt-amount" placeholder="المبلغ (د.ل)" step="0.01" inputmode="decimal" />
           <input type="date" id="debt-date" />
         </div>
-        <button class="btn" onclick="addDebt()">حفظ الدين</button>
+        <div style="display:flex; gap:8px;">
+          <button class="btn" id="debt-submit-btn" onclick="saveDebt()">حفظ الدين</button>
+          <button class="btn btn-outline" id="debt-cancel-btn" style="display:none;" onclick="cancelEditDebt()">إلغاء</button>
+        </div>
       </div>
 
       <div class="card">
-        <h3 style="margin-top:0;">قائمة الديون الحالية</h3>
-        <table>
+        <h3 style="margin-top:0; font-size:16px;">قائمة الديون الحالية</h3>
+        <table class="responsive-table">
           <thead>
-            <tr><th>التاريخ</th><th>النوع</th><th>الاسم</th><th>المبلغ</th><th>الحالة</th><th class="no-print">إجراء</th></tr>
+            <tr><th>التاريخ</th><th>النوع</th><th>الاسم</th><th>المبلغ</th><th>الحالة</th><th class="no-print">إجراءات</th></tr>
           </thead>
           <tbody id="debts-body"></tbody>
         </table>
@@ -224,22 +278,22 @@
     <!-- 4. التقارير المالية -->
     <div id="reports" class="section">
       <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <h3 style="margin:0;" id="report-header">التقرير المالي الشامل</h3>
-          <button class="btn btn-outline no-print" onclick="window.print()">🖨 طباعة التقرير</button>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <h3 style="margin:0; font-size:16px;" id="report-header">التقرير المالي الشامل</h3>
+          <button class="btn btn-outline btn-sm no-print" onclick="window.print()">🖨 طباعة التقرير</button>
         </div>
-        <p style="color:var(--muted);">ملخص الحركات والرصيد الخاص بهذا الحساب فقط:</p>
-        <div id="report-summary" style="line-height:1.9; font-size:16px;"></div>
+        <p style="color:var(--muted); font-size:14px;">ملخص الحركات والرصيد الخاص بهذا الحساب فقط:</p>
+        <div id="report-summary" style="line-height:2; font-size:15px;"></div>
       </div>
     </div>
 
     <!-- 5. الإعدادات والنسخ الاحتياطي -->
     <div id="settings" class="section">
-      <div class="card" style="margin-bottom:15px;">
-        <h3 style="margin-top:0;">النسخ الاحتياطي والاستعادة (JSON)</h3>
-        <p style="color:var(--muted);">نزّل نسخة احتياطية تحتوي على بيانات <strong>المنزل</strong> و<strong>المشروع الخاص</strong> معاً (كل واحد في قسمه):</p>
+      <div class="card">
+        <h3 style="margin-top:0; font-size:16px;">النسخ الاحتياطي والاستعادة (JSON)</h3>
+        <p style="color:var(--muted); font-size:14px;">نزّل نسخة احتياطية تحتوي على بيانات <strong>المنزل</strong> و<strong>المشروع الخاص</strong> معاً:</p>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <button class="btn" onclick="downloadBackup()">⬇ تنزيل نسخة احتياطية كاملة</button>
+          <button class="btn" onclick="downloadBackup()">⬇ تنزيل نسخة احتياطية</button>
           <label class="btn btn-outline" style="cursor:pointer;">
             ⬆ استعادة من ملف JSON
             <input type="file" accept=".json" onchange="restoreBackup(event)" style="display:none;" />
@@ -251,23 +305,25 @@
   </div>
 
   <script>
-    // هيكل البيانات المفصول بالكامل لكل محفظة
-    let currentWallet = 'home'; // 'home' أو 'project'
+    let currentWallet = 'home';
+    let editingTxId = null;
+    let editingDebtId = null;
+
     let appData = JSON.parse(localStorage.getItem('dual_finance_db')) || {
       home: { name: '🏠 مصاريف وإيرادات المنزل', transactions: [], debts: [] },
       project: { name: '💼 مشروع خاص', transactions: [], debts: [] }
     };
 
-    // ضبط تاريخ اليوم تلقائياً
     document.getElementById('tx-date').valueAsDate = new Date();
     document.getElementById('debt-date').valueAsDate = new Date();
 
     function saveData() {
       localStorage.setItem('dual_finance_db', JSON.stringify(appData));
-      // ملاحظة: لو حبيت تربطه بـ Firebase حط كود الحفظ السحابي هنا لـ appData
     }
 
     function switchWallet(walletKey) {
+      cancelEditTx();
+      cancelEditDebt();
       currentWallet = walletKey;
       document.body.className = walletKey === 'project' ? 'theme-project' : '';
       
@@ -287,7 +343,8 @@
       renderAll();
     }
 
-    function addTransaction() {
+    // --- إدارة الحركات (إضافة + تعديل) ---
+    function saveTransaction() {
       const type = document.getElementById('tx-type').value;
       const amount = parseFloat(document.getElementById('tx-amount').value);
       const category = document.getElementById('tx-category').value.trim() || 'عام';
@@ -296,25 +353,70 @@
 
       if (!amount || amount <= 0) return alert('الرجاء إدخال مبلغ صحيح');
 
-      appData[currentWallet].transactions.unshift({
-        id: Date.now(), type, amount, category, date, note
-      });
+      if (editingTxId) {
+        const index = appData[currentWallet].transactions.findIndex(t => t.id === editingTxId);
+        if (index !== -1) {
+          appData[currentWallet].transactions[index] = { id: editingTxId, type, amount, category, date, note };
+        }
+        cancelEditTx();
+      } else {
+        appData[currentWallet].transactions.unshift({
+          id: Date.now(), type, amount, category, date, note
+        });
+        clearTxInputs();
+      }
 
-      document.getElementById('tx-amount').value = '';
-      document.getElementById('tx-category').value = '';
-      document.getElementById('tx-note').value = '';
       saveData();
       renderAll();
     }
 
+    function editTransaction(id) {
+      const tx = appData[currentWallet].transactions.find(t => t.id === id);
+      if (!tx) return;
+
+      editingTxId = id;
+      document.getElementById('tx-type').value = tx.type;
+      document.getElementById('tx-amount').value = tx.amount;
+      document.getElementById('tx-category').value = tx.category;
+      document.getElementById('tx-date').value = tx.date;
+      document.getElementById('tx-note').value = tx.note || '';
+
+      document.getElementById('tx-form-title').innerText = 'تعديل الحركة المالية';
+      document.getElementById('tx-edit-banner').style.display = 'block';
+      document.getElementById('tx-submit-btn').innerText = '✔ حفظ التعديل';
+      document.getElementById('tx-submit-btn').classList.add('btn-edit');
+      document.getElementById('tx-cancel-btn').style.display = 'inline-flex';
+      
+      document.getElementById('tx-form-card').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function cancelEditTx() {
+      editingTxId = null;
+      clearTxInputs();
+      document.getElementById('tx-form-title').innerText = 'إضافة حركة مالية جديدة';
+      document.getElementById('tx-edit-banner').style.display = 'none';
+      document.getElementById('tx-submit-btn').innerText = 'حفظ الحركة';
+      document.getElementById('tx-submit-btn').classList.remove('btn-edit');
+      document.getElementById('tx-cancel-btn').style.display = 'none';
+    }
+
+    function clearTxInputs() {
+      document.getElementById('tx-amount').value = '';
+      document.getElementById('tx-category').value = '';
+      document.getElementById('tx-note').value = '';
+      document.getElementById('tx-date').valueAsDate = new Date();
+    }
+
     function deleteTransaction(id) {
       if (!confirm('هل أنت متأكد من حذف هذه الحركة؟')) return;
+      if (editingTxId === id) cancelEditTx();
       appData[currentWallet].transactions = appData[currentWallet].transactions.filter(t => t.id !== id);
       saveData();
       renderAll();
     }
 
-    function addDebt() {
+    // --- إدارة الديون (إضافة + تعديل) ---
+    function saveDebt() {
       const type = document.getElementById('debt-type').value;
       const person = document.getElementById('debt-person').value.trim();
       const amount = parseFloat(document.getElementById('debt-amount').value);
@@ -322,14 +424,57 @@
 
       if (!person || !amount || amount <= 0) return alert('الرجاء إدخال الاسم والمبلغ');
 
-      appData[currentWallet].debts.unshift({
-        id: Date.now(), type, person, amount, date, paid: false
-      });
+      if (editingDebtId) {
+        const index = appData[currentWallet].debts.findIndex(d => d.id === editingDebtId);
+        if (index !== -1) {
+          const oldPaid = appData[currentWallet].debts[index].paid;
+          appData[currentWallet].debts[index] = { id: editingDebtId, type, person, amount, date, paid: oldPaid };
+        }
+        cancelEditDebt();
+      } else {
+        appData[currentWallet].debts.unshift({
+          id: Date.now(), type, person, amount, date, paid: false
+        });
+        clearDebtInputs();
+      }
 
-      document.getElementById('debt-person').value = '';
-      document.getElementById('debt-amount').value = '';
       saveData();
       renderAll();
+    }
+
+    function editDebt(id) {
+      const debt = appData[currentWallet].debts.find(d => d.id === id);
+      if (!debt) return;
+
+      editingDebtId = id;
+      document.getElementById('debt-type').value = debt.type;
+      document.getElementById('debt-person').value = debt.person;
+      document.getElementById('debt-amount').value = debt.amount;
+      document.getElementById('debt-date').value = debt.date;
+
+      document.getElementById('debt-form-title').innerText = 'تعديل بيانات الدين';
+      document.getElementById('debt-edit-banner').style.display = 'block';
+      document.getElementById('debt-submit-btn').innerText = '✔ حفظ التعديل';
+      document.getElementById('debt-submit-btn').classList.add('btn-edit');
+      document.getElementById('debt-cancel-btn').style.display = 'inline-flex';
+
+      document.getElementById('debt-form-card').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function cancelEditDebt() {
+      editingDebtId = null;
+      clearDebtInputs();
+      document.getElementById('debt-form-title').innerText = 'تسجيل دين جديد';
+      document.getElementById('debt-edit-banner').style.display = 'none';
+      document.getElementById('debt-submit-btn').innerText = 'حفظ الدين';
+      document.getElementById('debt-submit-btn').classList.remove('btn-edit');
+      document.getElementById('debt-cancel-btn').style.display = 'none';
+    }
+
+    function clearDebtInputs() {
+      document.getElementById('debt-person').value = '';
+      document.getElementById('debt-amount').value = '';
+      document.getElementById('debt-date').valueAsDate = new Date();
     }
 
     function toggleDebtPaid(id) {
@@ -343,6 +488,7 @@
 
     function deleteDebt(id) {
       if (!confirm('حذف سجل الدين؟')) return;
+      if (editingDebtId === id) cancelEditDebt();
       appData[currentWallet].debts = appData[currentWallet].debts.filter(d => d.id !== id);
       saveData();
       renderAll();
@@ -380,45 +526,53 @@
       document.getElementById('stat-expense').innerText = expense.toFixed(2) + ' د.ل';
       document.getElementById('stat-debts').innerText = (debtForMe - debtOnMe).toFixed(2) + ' د.ل';
 
-      // آخر 5 حركات في لوحة التحكم
+      // آخر 5 حركات
       const recentBody = document.getElementById('recent-tx-body');
       recentBody.innerHTML = wallet.transactions.slice(0, 5).map(t => `
         <tr>
-          <td>${t.date}</td>
-          <td>${getTypeLabel(t.type)}</td>
-          <td>${t.category} ${t.note ? '(' + t.note + ')' : ''}</td>
-          <td><strong>${t.amount.toFixed(2)} د.ل</strong></td>
+          <td data-label="التاريخ">${t.date}</td>
+          <td data-label="النوع">${getTypeLabel(t.type)}</td>
+          <td data-label="التصنيف">${t.category} ${t.note ? '(' + t.note + ')' : ''}</td>
+          <td data-label="المبلغ"><strong>${t.amount.toFixed(2)} د.ل</strong></td>
         </tr>
-      `).join('') || '<tr><td colspan="4" style="text-align:center;color:#94a3b8;">لا توجد حركات مسجلة بعد</td></tr>';
+      `).join('') || '<tr><td colspan="4" style="text-align:center;color:#94a3b8;justify-content:center;">لا توجد حركات مسجلة بعد</td></tr>';
 
-      // كل الحركات مع الفلتر
+      // كل الحركات
       const filter = document.getElementById('filter-type').value;
       const filteredTx = filter === 'all' ? wallet.transactions : wallet.transactions.filter(t => t.type === filter);
       document.getElementById('all-tx-body').innerHTML = filteredTx.map(t => `
         <tr>
-          <td>${t.date}</td>
-          <td>${getTypeLabel(t.type)}</td>
-          <td>${t.category}</td>
-          <td>${t.note || '-'}</td>
-          <td><strong>${t.amount.toFixed(2)} د.ل</strong></td>
-          <td class="no-print"><button class="btn btn-danger" onclick="deleteTransaction(${t.id})">حذف</button></td>
+          <td data-label="التاريخ">${t.date}</td>
+          <td data-label="النوع">${getTypeLabel(t.type)}</td>
+          <td data-label="التصنيف">${t.category}</td>
+          <td data-label="ملاحظات">${t.note || '-'}</td>
+          <td data-label="المبلغ"><strong>${t.amount.toFixed(2)} د.ل</strong></td>
+          <td class="no-print">
+            <div class="action-btns">
+              <button class="btn btn-sm btn-edit" onclick="editTransaction(${t.id})">✏️ تعديل</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteTransaction(${t.id})">حذف</button>
+            </div>
+          </td>
         </tr>
-      `).join('') || '<tr><td colspan="6" style="text-align:center;color:#94a3b8;">لا توجد حركات</td></tr>';
+      `).join('') || '<tr><td colspan="6" style="text-align:center;color:#94a3b8;justify-content:center;">لا توجد حركات</td></tr>';
 
       // جدول الديون
       document.getElementById('debts-body').innerHTML = wallet.debts.map(d => `
-        <tr style="${d.paid ? 'opacity:0.6;text-decoration:line-through;' : ''}">
-          <td>${d.date}</td>
-          <td>${d.type === 'for_me' ? '<span class="text-green">دين لي</span>' : '<span class="text-red">دين عليّ</span>'}</td>
-          <td>${d.person}</td>
-          <td><strong>${d.amount.toFixed(2)} د.ل</strong></td>
-          <td>${d.paid ? '✅ مسدد' : '⏳ قائم'}</td>
+        <tr style="${d.paid ? 'opacity:0.65;' : ''}">
+          <td data-label="التاريخ">${d.date}</td>
+          <td data-label="النوع">${d.type === 'for_me' ? '<span class="text-green">دين لي</span>' : '<span class="text-red">دين عليّ</span>'}</td>
+          <td data-label="الاسم">${d.person}</td>
+          <td data-label="المبلغ"><strong>${d.amount.toFixed(2)} د.ل</strong></td>
+          <td data-label="الحالة">${d.paid ? '✅ مسدد' : '⏳ قائم'}</td>
           <td class="no-print">
-            <button class="btn btn-success" onclick="toggleDebtPaid(${d.id})">${d.paid ? 'تراجع' : 'تسديد'}</button>
-            <button class="btn btn-danger" onclick="deleteDebt(${d.id})">حذف</button>
+            <div class="action-btns">
+              <button class="btn btn-sm btn-success" onclick="toggleDebtPaid(${d.id})">${d.paid ? 'تراجع' : 'تسديد'}</button>
+              <button class="btn btn-sm btn-edit" onclick="editDebt(${d.id})">✏️ تعديل</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteDebt(${d.id})">حذف</button>
+            </div>
           </td>
         </tr>
-      `).join('') || '<tr><td colspan="6" style="text-align:center;color:#94a3b8;">لا توجد ديون مسجلة</td></tr>';
+      `).join('') || '<tr><td colspan="6" style="text-align:center;color:#94a3b8;justify-content:center;">لا توجد ديون مسجلة</td></tr>';
 
       // ملخص التقرير
       document.getElementById('report-summary').innerHTML = `
